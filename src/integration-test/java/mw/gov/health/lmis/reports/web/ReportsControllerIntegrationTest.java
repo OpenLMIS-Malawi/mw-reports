@@ -249,6 +249,8 @@ public class ReportsControllerIntegrationTest extends BaseWebIntegrationTest {
         .get(POD_PRINT)
         .then()
         .statusCode(403);
+
+    assertThat(RAML_ASSERT_MESSAGE, restAssured.getLastReport(), RamlMatchers.hasNoViolations());
   }
 
   @Test
@@ -266,6 +268,8 @@ public class ReportsControllerIntegrationTest extends BaseWebIntegrationTest {
         .get(POD_PRINT)
         .then()
         .statusCode(404);
+
+    assertThat(RAML_ASSERT_MESSAGE, restAssured.getLastReport(), RamlMatchers.hasNoViolations());
   }
 
   private GeographicZoneDto generateGeographicZone() {
