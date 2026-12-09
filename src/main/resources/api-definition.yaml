@@ -257,6 +257,11 @@ resourceTypes:
             body:
               application/json:
                 schema: localizedMessage
+          404:
+            description: Proof of delivery with the given id was not found.
+            body:
+              application/json:
+                schema: localizedMessage
     /districts:
       displayName: Districts
       get:
